@@ -1,98 +1,95 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { HelloWave } from "@/app-example/components/hello-wave";
+import Header from "@/components/header";
+import { LinearGradient } from "expo-linear-gradient";
+import { Smartphone } from "lucide-react-native";
+import React from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+const Index = () => {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+    <LinearGradient
+      colors={["#dbeafe", "#e0e7ff", "#faf5ff"]}
+      style={styles.main}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+    >
+      <Header Icon={() => <Smartphone stroke={"#f3f3f3"} width={28} />}>
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          <Text
+            style={{
+              textAlign: "center",
+              fontSize: 30,
+              fontWeight: 700,
+            }}
+          >
+            Hi there!
+          </Text>
+          <HelloWave />
+        </View>
+      </Header>
+      <Text
+        style={{
+          textAlign: "center",
+          width: 300,
+          marginTop: 28,
+          color: "#4b5563",
+          fontSize: 18,
+        }}
+      >
+        I&apos;m{" "}
+        <Text style={{ fontWeight: "600", color: "#1f2937" }}>
+          Bleart Ramadani
+        </Text>
+        , and this app was developed as part of my internship challenge for{" "}
+        <Text style={{ fontWeight: "600", color: "#2563eb" }}>LinkPlus</Text>.
+      </Text>
+      <View style={styles.welcomeBox}>
+        <Text style={{ color: "#374151", fontWeight: "500", fontSize: 16 }}>
+          Welcome to the app!
+        </Text>
+      </View>
+      <View style={{ flexDirection: "row", gap: 16 }}>
+        <View
+          style={{
+            ...styles.circles,
+            backgroundColor: "#60a5fa",
+          }}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <View
+          style={{
+            ...styles.circles,
+            backgroundColor: "#c084fc",
+          }}
+        />
+        <View
+          style={{
+            ...styles.circles,
+            backgroundColor: "#818cf8",
+          }}
+        />
+      </View>
+    </LinearGradient>
   );
-}
+};
+
+export default Index;
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  main: { flex: 1, justifyContent: "center", alignItems: "center" },
+  welcomeBox: {
+    width: 230,
+    height: 49,
+    boxShadow:
+      "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+    marginVertical: 32,
+    borderRadius: 9999,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#ffffffcc",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  circles: {
+    width: 8,
+    height: 8,
+    borderRadius: 100,
   },
 });
